@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+    <title>胡众知 - 电子信息工程 · 新生简历</title>
+    <style>
+        :root {
+            --touch-target: 44px; --radius: 16px; --radius-sm: 10px;
+            --bg: #f0f4fc; --bg-card: rgba(255,255,255,0.85); --bg-nav: rgba(240,244,252,0.88);
+            --text: #1a2a40; --text-secondary: #4a5a6a; --text-muted: #8a9aaa;
+            --primary: #3a6bd5; --accent: #5b8def; --accent-glow: rgba(91,141,239,0.15);
+            --border: rgba(180,200,230,0.5); --shadow: 0 4px 16px rgba(60,90,150,0.08);
+            --shadow-lg: 0 8px 28px rgba(60,90,150,0.12); --progress-bg: #e0e8f5;
+            --progress-fill: linear-gradient(90deg, #3a6bd5, #5b8def, #7aa8ff);
+            --hero-gradient: linear-gradient(135deg, #e8f0fe 0%, #d4e4fc 30%, #f0f6ff 60%, #eaf2ff 100%);
+            --wave-color-1: rgba(91,141,239,0.12); --wave-color-2: rgba(120,160,240,0.08);
+        }
+        [data-theme="dark"] {
+            --bg: #121a28; --bg-card: rgba(22,30,44,0.88); --bg-nav: rgba(18,26,40,0.9);
+            --text: #e2e8f5; --text-secondary: #a0b4cc; --text-muted: #6a7a90;
+            --primary: #5b8def; --accent: #7aa8ff; --accent-glow: rgba(122,168,255,0.12);
+            --border: rgba(60,80,110,0.4); --shadow: 0 4px 16px rgba(0,0,0,0.3);
+            --shadow-lg: 0 8px 28px rgba(0,0,0,0.4); --progress-bg: #1e2a40;
+            --progress-fill: linear-gradient(90deg, #3a6bd5, #5b8def, #7aa8ff);
+            --hero-gradient: linear-gradient(135deg, #101c2e 0%, #152238 30%, #1a2840 60%, #101c2e 100%);
+            --wave-color-1: rgba(91,141,239,0.1); --wave-color-2: rgba(120,160,240,0.06);
+        }
+        *,
+        *::before,
+        *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html { scroll-behavior: smooth; font-size: 16px; -webkit-text-size-adjust: 100%; scroll-padding-top: 70px; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+            background-color: var(--bg); color: var(--text); line-height: 1.65;
+            transition: background-color 0.4s, color 0.4s; min-height: 100vh; padding-top: 60px;
+            overflow-x: hidden; -webkit-tap-highlight-color: transparent; position: relative;
+        }
+        .flow-waves { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+        .flow-wave { position: absolute; width: 200%; height: 200px; background: var(--wave-color-1); border-radius: 45%; animation: waveFlow 18s infinite linear; opacity: 0.7; }
+        .flow-wave:nth-child(1) { top: 10%; left: -20%; animation-duration: 20s; background: var(--wave-color-1); }
+        .flow-wave:nth-child(2) { top: 40%; left: -30%; animation-duration: 25s; animation-delay: -5s; background: var(--wave-color-2); opacity: 0.5; }
+        .flow-wave:nth-child(3) { top: 70%; left: -10%; animation-duration: 22s; animation-delay: -10s; background: var(--wave-color-1); opacity: 0.6; }
+        @keyframes waveFlow { 0% { transform: translateX(0) rotate(0deg); } 100% { transform: translateX(-50%) rotate(360deg); } }
+        .float-dots { position: fixed; inset: 0; pointer-events: none; z-index: 0; }
+        .float-dot { position: absolute; border-radius: 50%; background: rgba(91,141,239,0.12); animation: floatDrift 14s infinite ease-in-out; }
+        .float-dot:nth-child(1) { width: 60px; height: 60px; top: 12%; left: 8%; animation-delay: 0s; }
+        .float-dot:nth-child(2) { width: 80px; height: 80px; top: 55%; right: 5%; animation-delay: -4s; background: rgba(120,160,240,0.08); }
+        .float-dot:nth-child(3) { width: 50px; height: 50px; bottom: 15%; left: 12%; animation-delay: -8s; }
+        .float-dot:nth-child(4) { width: 70px; height: 70px; top: 30%; right: 12%; animation-delay: -12s; background: rgba(120,160,240,0.08); }
+        @keyframes floatDrift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            25% { transform: translate(25px, -20px) scale(1.1); }
+            50% { transform: translate(-15px, -35px) scale(0.9); }
+            75% { transform: translate(-30px, 10px) scale(1.05); }
+        }
+        .nav-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 1000; background: var(--bg-nav); backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); border-bottom: 1px solid var(--border); height: 56px; display: flex; align-items: center; transition: all 0.3s; }
+        .nav-inner { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 1rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; }
+        .nav-brand { font-weight: 700; font-size: 1.1rem; letter-spacing: 0.04em; color: var(--primary); text-decoration: none; white-space: nowrap; display: flex; align-items: center; gap: 8px; }
+        .nav-brand svg { width: 32px; height: 32px; flex-shrink: 0; }
+        .nav-links { display: none; gap: 2px; flex-wrap: wrap; }
+        .nav-links.open { display: flex; position: absolute; top: 56px; left: 0; right: 0; background: var(--bg-nav); backdrop-filter: blur(18px); flex-direction: column; padding: 0.75rem; gap: 3px; border-bottom: 1px solid var(--border); box-shadow: var(--shadow-lg); z-index: 999; }
+        .nav-links a { color: var(--text-secondary); font-size: 0.85rem; font-weight: 500; padding: 9px 14px; border-radius: var(--radius-sm); text-decoration: none; transition: all 0.2s; min-height: var(--touch-target); display: flex; align-items: center; justify-content: center; letter-spacing: 0.03em; }
+        .nav-links a:active,
+        .nav-links a:hover { background: var(--accent-glow); color: var(--primary); }
+        .nav-actions { display: flex; gap: 6px; flex-shrink: 0; }
+        .btn-icon { width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--border); background: var(--bg-card); color: var(--text-secondary); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: all 0.2s; backdrop-filter: blur(4px); }
+        .btn-icon:active { border-color: var(--accent); color: var(--accent); transform: scale(0.95); }
+        .btn-icon svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+        .mobile-menu-btn { display: block; background: none; border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 6px 10px; font-size: 1.2rem; color: var(--text); cursor: pointer; min-width: var(--touch-target); min-height: var(--touch-target); }
+        @media (min-width: 768px) { .mobile-menu-btn { display: none; } .nav-links { display: flex; position: static; flex-direction: row; background: transparent; box-shadow: none; border: none; padding: 0; } .nav-links a { font-size: 0.8rem; padding: 6px 12px; } body { padding-top: 62px; } .nav-bar { height: 60px; } }
+        .main-container { max-width: 100%; margin: 0 auto; padding: 0 1rem; position: relative; z-index: 1; }
+        @media (min-width: 768px) { .main-container { max-width: 720px; padding: 0 1.5rem; } }
+        @media (min-width: 1024px) { .main-container { max-width: 940px; } }
+        .hero-section { background: var(--hero-gradient); margin: 0 -1rem; padding: 2.5rem 1rem 2rem; text-align: center; position: relative; overflow: hidden; border-radius: 0 0 40px 40px; box-shadow: var(--shadow); }
+        .hero-section::before { content: ''; position: absolute; top: -30px; right: -30px; width: 120px; height: 120px; border-radius: 50%; background: var(--accent-glow); z-index: 0; animation: pulseGlow 4s infinite ease-in-out; }
+        @keyframes pulseGlow { 0%, 100% { transform: scale(1); opacity: 0.6; } 50% { transform: scale(1.3); opacity: 0.3; } }
+        .hero-content { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; gap: 1rem; }
+        .hero-visual-row { display: flex; align-items: center; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+        .hero-school-badge { width: 56px; height: 56px; display: flex; align-items: center; justify-content: center; }
+        .hero-school-badge svg { width: 100%; height: 100%; }
+        .hero-avatar-initial { width: 72px; height: 72px; border-radius: 50%; background: linear-gradient(135deg, #3a6bd5, #5b8def); display: flex; align-items: center; justify-content: center; font-size: 2rem; font-weight: 700; color: #fff; box-shadow: 0 4px 16px rgba(58,107,213,0.3); }
+        .hero-name { font-size: 2rem; font-weight: 800; letter-spacing: 0.03em; background: linear-gradient(135deg, #1a2a40, #3a6bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        [data-theme="dark"] .hero-name { background: linear-gradient(135deg, #e2e8f5, #7aa8ff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+        .hero-title { font-size: 0.85rem; color: var(--primary); font-weight: 600; letter-spacing: 0.04em; background: var(--accent-glow); padding: 4px 16px; border-radius: 20px; display: inline-block; }
+        .hero-summary { font-size: 0.88rem; line-height: 1.7; max-width: 100%; color: var(--text-secondary); }
+        .hero-keywords { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+        .hero-keyword-badge { padding: 5px 14px; border-radius: 20px; font-size: 0.72rem; font-weight: 500; background: var(--bg-card); border: 1px solid var(--border); color: var(--primary); backdrop-filter: blur(4px); transition: all 0.2s; }
+        .hero-keyword-badge:hover { background: var(--accent-glow); transform: translateY(-2px); }
+        .hero-contact-row { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+        .hero-contact-btn { padding: 9px 18px; border-radius: 24px; font-weight: 600; font-size: 0.8rem; text-decoration: none; border: 1px solid transparent; min-height: var(--touch-target); display: inline-flex; align-items: center; gap: 6px; transition: all 0.2s; }
+        .btn-primary-hero { background: var(--primary); color: #fff; border-color: var(--primary); }
+        .btn-outline-hero { background: transparent; border-color: var(--primary); color: var(--primary); }
+        .btn-primary-hero:hover { background: var(--accent); border-color: var(--accent); }
+        .btn-outline-hero:hover { background: var(--accent-glow); }
+        .section { padding: 2rem 0 1rem; opacity: 0; transform: translateY(10px); transition: opacity 0.5s, transform 0.5s; }
+        .section.visible { opacity: 1; transform: translateY(0); }
+        .section-header { display: flex; align-items: center; gap: 10px; margin-bottom: 12px; }
+        .section-icon { font-size: 1.2rem; width: 34px; height: 34px; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--accent-glow); color: var(--primary); }
+        .section-title { font-size: 1.15rem; font-weight: 700; letter-spacing: 0.03em; }
+        .section-divider { width: 44px; height: 3px; border-radius: 3px; background: var(--progress-fill); margin-bottom: 16px; }
+        .highlights-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        .highlight-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; text-align: center; backdrop-filter: blur(4px); transition: transform 0.2s; }
+        .highlight-card:hover { transform: translateY(-3px); }
+        .highlight-number { font-size: 1.8rem; font-weight: 800; color: var(--primary); }
+        .highlight-label { font-size: 0.72rem; color: var(--text-secondary); white-space: pre-line; margin-top: 4px; }
+        @media (min-width: 600px) { .highlights-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); } }
+        .tabs-nav { display: flex; gap: 2px; border-bottom: 1px solid var(--border); margin-bottom: 16px; flex-wrap: wrap; }
+        .tab-btn { padding: 8px 16px; border: none; background: transparent; font-weight: 600; font-size: 0.8rem; cursor: pointer; color: var(--text-muted); min-height: var(--touch-target); white-space: nowrap; letter-spacing: 0.04em; transition: all 0.2s; border-bottom: 2px solid transparent; margin-bottom: -1px; }
+        .tab-btn.active { color: var(--primary); border-bottom-color: var(--primary); }
+        .tab-panel { display: none; animation: fadeSlide 0.3s; } .tab-panel.active { display: block; }
+        @keyframes fadeSlide { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+        .exp-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; margin-bottom: 12px; backdrop-filter: blur(4px); transition: transform 0.2s; border-left: 3px solid var(--primary); }
+        .exp-card:hover { transform: translateX(2px); }
+        .exp-card-title { font-weight: 700; font-size: 0.95rem; }
+        .exp-card-date { font-size: 0.7rem; color: var(--accent); font-weight: 600; white-space: nowrap; }
+        .exp-card li { padding-left: 16px; position: relative; margin-bottom: 4px; font-size: 0.8rem; color: var(--text-secondary); list-style: none; }
+        .exp-card li::before { content: '▹'; position: absolute; left: 0; color: var(--primary); }
+        .projects-grid { display: flex; flex-direction: column; gap: 12px; }
+        .project-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; backdrop-filter: blur(4px); transition: transform 0.2s; border-top: 3px solid var(--primary); }
+        .project-card:hover { transform: translateY(-2px); }
+        .tech-tag { font-size: 0.65rem; background: var(--accent-glow); color: var(--primary); padding: 2px 8px; border-radius: 12px; font-weight: 500; letter-spacing: 0.03em; }
+        @media (min-width: 600px) { .projects-grid { display: grid; grid-template-columns: 1fr 1fr; } }
+        .skills-grid { display: flex; flex-direction: column; gap: 12px; }
+        .skill-category { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; backdrop-filter: blur(4px); }
+        .skill-bar-wrap { flex: 1; height: 8px; border-radius: 4px; background: var(--progress-bg); overflow: hidden; }
+        .skill-bar-fill { height: 100%; border-radius: 4px; background: var(--progress-fill); width: 0; transition: width 0.8s; }
+        .skill-bar-fill.animated { width: var(--skill-width); }
+        .skill-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+        .skill-badge { font-size: 0.7rem; padding: 4px 10px; border-radius: 14px; background: var(--accent-glow); color: var(--primary); border: 1px solid var(--border); font-weight: 500; }
+        @media (min-width: 600px) { .skills-grid { display: grid; grid-template-columns: 1fr 1fr; } }
+        .edu-card { background: var(--bg-card); border: 1px solid var(--border); border-left: 3px solid var(--primary); border-radius: var(--radius); padding: 1rem; margin-bottom: 10px; backdrop-filter: blur(4px); }
+        .major-intro-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1rem; backdrop-filter: blur(4px); margin-top: 8px; }
+        .major-intro-card p { font-size: 0.85rem; color: var(--text-secondary); line-height: 1.6; margin-bottom: 8px; }
+        .major-intro-card ul { list-style: none; padding: 0; }
+        .major-intro-card li { padding-left: 16px; position: relative; margin-bottom: 4px; font-size: 0.82rem; color: var(--text-secondary); }
+        .major-intro-card li::before { content: '▹'; position: absolute; left: 0; color: var(--primary); }
+        .certificates-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        @media (min-width: 600px) { .certificates-grid { grid-template-columns: 1fr 1fr 1fr; } }
+        @media (min-width: 900px) { .certificates-grid { grid-template-columns: repeat(4, 1fr); } }
+        .certificate-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; backdrop-filter: blur(4px); transition: transform 0.2s; display: flex; flex-direction: column; }
+        .certificate-card:hover { transform: translateY(-3px); }
+        .certificate-card img { width: 100%; height: auto; display: block; object-fit: contain; background: #fff; }
+        [data-theme="dark"] .certificate-card img { background: #1a2a40; }
+        .certificate-fallback { aspect-ratio: 3/4; display: flex; align-items: center; justify-content: center; background: var(--bg-card); color: var(--text-muted); font-size: 0.7rem; }
+        .certificate-label { font-size: 0.7rem; font-weight: 600; text-align: center; padding: 8px; color: var(--text); letter-spacing: 0.03em; border-top: 1px solid var(--border); }
+        .awards-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; list-style: none; padding: 0; }
+        .award-item { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 9px 12px; font-size: 0.75rem; display: flex; align-items: center; gap: 8px; backdrop-filter: blur(4px); transition: transform 0.2s; }
+        .award-item:hover { transform: translateX(3px); }
+        .footer { text-align: center; padding: 18px; font-size: 0.7rem; color: var(--text-muted); border-top: 1px solid var(--border); margin-top: 1rem; }
+        .back-to-top { position: fixed; bottom: 24px; right: 24px; width: 44px; height: 44px; border-radius: 50%; background: var(--primary); color: #fff; border: none; box-shadow: var(--shadow-lg); display: flex; align-items: center; justify-content: center; font-size: 1.2rem; cursor: pointer; opacity: 0; pointer-events: none; transition: opacity 0.3s, transform 0.2s; z-index: 900; }
+        .back-to-top.show { opacity: 1; pointer-events: auto; }
+        .back-to-top:hover { transform: scale(1.1); }
+        .toast { position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%); background: var(--primary); color: #fff; padding: 10px 24px; border-radius: 24px; font-weight: 600; font-size: 0.8rem; z-index: 2000; opacity: 0; transition: 0.3s; white-space: nowrap; box-shadow: var(--shadow); }
+        .toast.show { opacity: 1; transform: translateX(-50%) translateY(-8px); }
+        @media print { body { padding-top: 0; background: #fff; } .flow-waves, .float-dots, .nav-bar, .back-to-top, .toast, .hero-avatar-initial, .mobile-menu-btn, .certificate-card { display: none !important; } .section { opacity: 1 !important; transform: none !important; } .hero-section { background: #fff !important; } }
+    </style>
+</head>
+<body data-theme="light">
+    <div class="flow-waves" aria-hidden="true"><div class="flow-wave"></div><div class="flow-wave"></div><div class="flow-wave"></div></div>
+    <div class="float-dots" aria-hidden="true"><div class="float-dot"></div><div class="float-dot"></div><div class="float-dot"></div><div class="float-dot"></div></div>
+
+    <nav class="nav-bar">
+        <div class="nav-inner">
+            <a href="#hero" class="nav-brand">
+                <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M20 44 L32 20 L44 44 Z" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/><line x1="26" y1="36" x2="38" y2="36" stroke="currentColor" stroke-width="2"/><text x="32" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="currentColor">HUT</text></svg>
+                胡众知
+            </a>
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="菜单">☰</button>
+            <div class="nav-links" id="navLinks">
+                <a href="#highlights">亮点</a><a href="#experience">经历</a><a href="#webproject">在线</a><a href="#skills">技能</a><a href="#education">教育</a><a href="#honor">荣誉</a><a href="#awards">获奖</a>
+            </div>
+            <div class="nav-actions">
+                <button class="btn-icon" id="themeToggle" aria-label="切换主题">
+                    <svg id="sunIcon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+                    <svg id="moonIcon" viewBox="0 0 24 24" style="display:none;"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                </button>
+                <button class="btn-icon" id="printBtn" aria-label="打印">
+                    <svg viewBox="0 0 24 24"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 12H4a2 2 0 0 0-2 2v4a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-4a2 2 0 0 0-2-2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="toast" id="toast"></div>
+
+    <section class="hero-section" id="hero">
+        <div class="hero-content">
+            <div class="hero-visual-row">
+                <div class="hero-school-badge">
+                    <svg viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="var(--accent-glow)" stroke="var(--primary)" stroke-width="2.5"/><path d="M20 44 L32 20 L44 44 Z" fill="none" stroke="var(--primary)" stroke-width="2.5" stroke-linejoin="round"/><line x1="26" y1="36" x2="38" y2="36" stroke="var(--primary)" stroke-width="2"/><text x="32" y="54" text-anchor="middle" font-size="10" font-weight="bold" fill="var(--primary)">HUT</text></svg>
+                </div>
+                <div class="hero-avatar-initial">胡</div>
+            </div>
+            <h1 class="hero-name">胡众知</h1>
+            <p class="hero-title">湖南工业大学 · 电子信息工程 · 2026级新生</p>
+            <p class="hero-summary" id="heroSummary"></p>
+            <div class="hero-keywords" id="heroKeywords"></div>
+            <div class="hero-contact-row" id="heroContactRow"></div>
+        </div>
+    </section>
+
+    <div class="main-container">
+        <section class="section" id="highlights">
+            <div class="section-header"><span class="section-icon">✦</span><h2 class="section-title">个人亮点</h2></div>
+            <div class="section-divider"></div>
+            <div class="highlights-grid" id="highlightsGrid"></div>
+        </section>
+        <section class="section" id="experience">
+            <div class="section-header"><span class="section-icon">◈</span><h2 class="section-title">实践经历</h2></div>
+            <div class="section-divider"></div>
+            <div class="tabs-nav" id="expTabsNav"></div>
+            <div id="expTabsContent"></div>
+        </section>
+        <section class="section" id="webproject">
+            <div class="section-header"><span class="section-icon">🌐</span><h2 class="section-title">在线作品</h2></div>
+            <div class="section-divider"></div>
+            <div class="projects-grid">
+                <div class="project-card">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                        <span style="font-weight:700;font-size:1rem;">粒子动效个人主页</span>
+                        <span style="font-size:0.7rem;color:var(--text-muted)">zhizhi</span>
+                    </div>
+                    <div style="font-size:0.85rem;margin-bottom:12px;color:var(--text-secondary);line-height:1.5;">
+                        基于Canvas的粒子动效个人主页，通过鼠标交互生成动态光点与连线效果，展示创意与技术结合的视觉体验。
+                    </div>
+                    <a href="https://hzz717.github.io/zhizhi/" target="_blank" rel="noopener" class="hero-contact-btn btn-outline-hero" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:0.8rem;text-decoration:none;">🔗 访问网站</a>
+                </div>
+                <div class="project-card">
+                    <div style="display:flex;justify-content:space-between;margin-bottom:8px">
+                        <span style="font-weight:700;font-size:1rem;">自制小游戏 · LeBron Jump</span>
+                        <span style="font-size:0.7rem;color:var(--text-muted)">lbj</span>
+                    </div>
+                    <div style="font-size:0.85rem;margin-bottom:12px;color:var(--text-secondary);line-height:1.5;">
+                        一款基于网页的跳跃小游戏，以勒布朗·詹姆斯为角色，支持键盘操控与分数统计，部署在GitHub Pages。
+                    </div>
+                    <a href="https://hzz717.github.io/lbj/" target="_blank" rel="noopener" class="hero-contact-btn btn-outline-hero" style="display:inline-flex;align-items:center;gap:6px;padding:8px 16px;font-size:0.8rem;text-decoration:none;">🎮 开始游戏</a>
+                </div>
+            </div>
+        </section>
+        <section class="section" id="skills">
+            <div class="section-header"><span class="section-icon">◇</span><h2 class="section-title">技能储备</h2></div>
+            <div class="section-divider"></div>
+            <div class="skills-grid" id="skillsGrid"></div>
+        </section>
+        <section class="section" id="education">
+            <div class="section-header"><span class="section-icon">○</span><h2 class="section-title">教育背景</h2></div>
+            <div class="section-divider"></div>
+            <div id="educationContent"></div>
+            <div class="major-intro-card" id="majorIntro">
+                <h4 style="font-weight:700;color:var(--primary);margin-bottom:8px;">电子信息工程 · 专业认知与规划</h4>
+                <p>电子信息工程是融合电路设计、信号处理与嵌入式系统的综合性工科专业。作为即将入学的新生，已通过自学初步了解以下领域：</p>
+                <ul>
+                    <li>C语言程序设计基础（已完成慕课入门课程）</li>
+                    <li>Python数据分析与可视化入门</li>
+                    <li>Arduino开源硬件基础实践</li>
+                    <li>电路分析基础预习（正在学习在线公开课）</li>
+                </ul>
+                <p style="margin-top:8px;">对智能硬件开发与物联网技术充满好奇，期望在大学期间系统掌握嵌入式开发技能，积极参与电子设计竞赛与科研项目。</p>
+            </div>
+        </section>
+        <section class="section" id="honor">
+            <div class="section-header"><span class="section-icon">⬡</span><h2 class="section-title">荣誉证书</h2></div>
+            <div class="section-divider"></div>
+            <div class="certificates-grid" id="certificatesGrid">
+                <div class="certificate-card"><img src="1.png" alt="证书1" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.certificate-fallback').style.display='flex';"><div class="certificate-fallback" style="display:none;">证书 ①</div><div class="certificate-label">荣誉证书 ①</div></div>
+                <div class="certificate-card"><img src="2.png" alt="证书2" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.certificate-fallback').style.display='flex';"><div class="certificate-fallback" style="display:none;">证书 ②</div><div class="certificate-label">荣誉证书 ②</div></div>
+                <div class="certificate-card"><img src="4.png" alt="证书3" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.certificate-fallback').style.display='flex';"><div class="certificate-fallback" style="display:none;">证书 ③</div><div class="certificate-label">荣誉证书 ③</div></div>
+                <div class="certificate-card"><img src="3.png" alt="证书4" loading="lazy" onerror="this.style.display='none';this.parentElement.querySelector('.certificate-fallback').style.display='flex';"><div class="certificate-fallback" style="display:none;">证书 ④</div><div class="certificate-label">荣誉证书 ④</div></div>
+            </div>
+        </section>
+        <section class="section" id="awards">
+            <div class="section-header"><span class="section-icon">⬤</span><h2 class="section-title">获奖与证书</h2></div>
+            <div class="section-divider"></div>
+            <ul class="awards-list" id="awardsList"></ul>
+        </section>
+    </div>
+    <footer class="footer" id="footerText"></footer>
+    <button class="back-to-top" id="backToTop">↑</button>
+
+    <script>
+        const resume = {
+            hero: {
+                summary: '湖南工业大学电子信息工程专业2026级新生。高中期间担任化学课代表，擅长逻辑思维与团队协作。对电子技术与嵌入式开发充满好奇，正在自学C语言与Arduino，期待在大学探索智能硬件领域。',
+                keywords: ['电子信息工程', 'C语言入门', 'Arduino', 'Python基础', '逻辑思维', '自主学习']
+            },
+            highlights: [
+                { number: '高考', label: '理科综合成绩优异\n超一本线录取' },
+                { number: '自学', label: '完成C语言慕课\n获课程结业证书' },
+                { number: '实践', label: '搭建Arduino\n温湿度监测原型' },
+                { number: '领导力', label: '担任化学课代表\n组织学习小组' },
+                { number: '运动', label: '校级篮球联赛\n团队协作经验' }
+            ],
+            experienceTabs: [
+                { tabLabel: '校园经历', tabId: 'campus', items: [{ title: '化学课代表', subtitle: '高中班级', date: '高中期间', points: ['协助化学教师管理实验室与试剂分类', '组织课后辅导与学习小组讨论', '培养责任意识与团队沟通能力', '获评校级优秀学生干部'] }] },
+                { tabLabel: '自学实践', tabId: 'selfstudy', items: [{ title: '电子技术自学计划', subtitle: '自主学习', date: '2026年暑假', points: ['完成中国大学MOOC平台C语言入门课程', '使用Arduino Uno搭建温湿度监测原型', '阅读《电子技术基础》前两章内容', '加入电子信息工程新生学习交流群'] }] }
+            ],
+            skills: [
+                { category: '编程与工具', type: 'bars', items: [{ name: 'C语言基础', level: 40 }, { name: 'Python入门', level: 35 }, { name: 'Arduino', level: 35 }, { name: 'Excel', level: 70 }] },
+                { category: '理论学习', type: 'bars', items: [{ name: '电路基础', level: 25 }, { name: '数学基础', level: 72 }, { name: '物理基础', level: 68 }] },
+                { category: '软技能', type: 'badges', items: ['团队协作', '自主学习', '逻辑思维', '好奇心', '抗压能力'] },
+                { category: '兴趣方向', type: 'badges', items: ['嵌入式开发', '物联网', '智能硬件', '电子设计'] }
+            ],
+            education: [
+                { school: '湖南工业大学', degree: '本科 · 电子信息工程 · 2026级', date: '2026年9月入学', points: ['即将就读电子信息工程专业', '高考理科综合成绩优异', '已自学C语言与Arduino基础', '对嵌入式开发与物联网充满兴趣'] }
+            ],
+            awards: [
+                { icon: '■', text: '优秀学生干部' }, { icon: '■', text: '篮球联赛参与奖' },
+                { icon: '■', text: '慕课C语言结业证书' }, { icon: '■', text: '化学实验技能优秀' },
+                { icon: '■', text: '优秀志愿者' }, { icon: '■', text: '优秀学科代表' }
+            ],
+            footer: '即将开启大学生活 · 2026年9月'
+        };
+
+        document.getElementById('heroSummary').textContent = resume.hero.summary;
+        const kwContainer = document.getElementById('heroKeywords');
+        resume.hero.keywords.forEach(k => {
+            const span = document.createElement('span');
+            span.className = 'hero-keyword-badge';
+            span.textContent = k;
+            kwContainer.appendChild(span);
+        });
+        const contactRow = document.getElementById('heroContactRow');
+        const qqEmail = '2476823793@qq.com';
+        const phoneNumber = '15779852904';
+        [
+            { label: '📞 电话', href: 'tel:' + phoneNumber, cls: 'btn-outline-hero', text: phoneNumber, isAction: false },
+            { label: '📧 QQ邮箱', cls: 'btn-primary-hero', text: qqEmail, isEmail: true },
+            { label: '📍 湖南·株洲', cls: 'btn-outline-hero', text: '湖南·株洲', isEmail: false }
+        ].forEach(item => {
+            const a = document.createElement('a');
+            a.className = 'hero-contact-btn ' + item.cls;
+            a.textContent = item.text;
+            if (item.isEmail) {
+                a.href = 'javascript:void(0)';
+                a.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    copyText(qqEmail);
+                });
+            } else if (item.href) {
+                a.href = item.href;
+            } else {
+                a.href = 'javascript:void(0)';
+            }
+            contactRow.appendChild(a);
+        });
+
+        const hGrid = document.getElementById('highlightsGrid');
+        resume.highlights.forEach(h => {
+            const div = document.createElement('div');
+            div.className = 'highlight-card';
+            div.innerHTML = `<div class="highlight-number">${h.number}</div><div class="highlight-label">${h.label}</div>`;
+            hGrid.appendChild(div);
+        });
+
+        function setupTabs(nav, content) {
+            const btns = nav.querySelectorAll('.tab-btn');
+            const panels = content.querySelectorAll('.tab-panel');
+            btns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    btns.forEach(b => b.classList.remove('active'));
+                    panels.forEach(p => p.classList.remove('active'));
+                    btn.classList.add('active');
+                    const target = document.getElementById(btn.dataset.tabId + '-panel');
+                    if (target) target.classList.add('active');
+                });
+            });
+        }
+
+        const expNav = document.getElementById('expTabsNav');
+        const expContent = document.getElementById('expTabsContent');
+        resume.experienceTabs.forEach((tab, i) => {
+            const btn = document.createElement('button');
+            btn.className = 'tab-btn' + (i === 0 ? ' active' : '');
+            btn.textContent = tab.tabLabel;
+            btn.dataset.tabId = tab.tabId;
+            expNav.appendChild(btn);
+            const panel = document.createElement('div');
+            panel.className = 'tab-panel' + (i === 0 ? ' active' : '');
+            panel.id = tab.tabId + '-panel';
+            tab.items.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'exp-card';
+                card.innerHTML = `<div class="exp-card-header" style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:8px"><div><div class="exp-card-title">${item.title}</div><div style="font-size:0.75rem;color:var(--text-muted)">${item.subtitle}</div></div><div class="exp-card-date">${item.date}</div></div><ul>${item.points.map(p => `<li>${p}</li>`).join('')}</ul>`;
+                panel.appendChild(card);
+            });
+            expContent.appendChild(panel);
+        });
+        setupTabs(expNav, expContent);
+
+        const skillsGrid = document.getElementById('skillsGrid');
+        resume.skills.forEach(cat => {
+            const div = document.createElement('div');
+            div.className = 'skill-category';
+            div.innerHTML = `<div style="font-weight:700;font-size:0.8rem;color:var(--primary);margin-bottom:12px;text-transform:uppercase;letter-spacing:0.04em">${cat.category}</div>`;
+            if (cat.type === 'bars') {
+                cat.items.forEach(skill => {
+                    div.innerHTML += `<div style="display:flex;align-items:center;gap:10px;margin-bottom:8px"><span style="font-size:0.75rem;min-width:70px">${skill.name}</span><div class="skill-bar-wrap"><div class="skill-bar-fill" style="--skill-width:${skill.level}%;" data-width="${skill.level}"></div></div></div>`;
+                });
+            } else {
+                div.innerHTML += `<div class="skill-badges">${cat.items.map(s => `<span class="skill-badge">${s}</span>`).join('')}</div>`;
+            }
+            skillsGrid.appendChild(div);
+        });
+
+        const eduDiv = document.getElementById('educationContent');
+        resume.education.forEach(edu => {
+            const card = document.createElement('div');
+            card.className = 'edu-card';
+            card.innerHTML = `<h4 style="font-weight:700;margin-bottom:4px">${edu.school}</h4><div style="font-size:0.75rem;color:var(--text-muted);margin-bottom:6px">${edu.degree}  ·  ${edu.date}</div><ul style="list-style:none;padding:0">${edu.points.map(p => `<li style="padding-left:16px;position:relative;margin-bottom:3px;font-size:0.78rem;color:var(--text-secondary)"><span style="position:absolute;left:0;color:var(--primary)">▹</span>${p}</li>`).join('')}</ul>`;
+            eduDiv.appendChild(card);
+        });
+
+        const awardsList = document.getElementById('awardsList');
+        resume.awards.forEach(a => {
+            const li = document.createElement('li');
+            li.className = 'award-item';
+            li.innerHTML = `<span style="color:var(--primary);font-weight:700">${a.icon}</span>${a.text}`;
+            awardsList.appendChild(li);
+        });
+        document.getElementById('footerText').textContent = resume.footer;
+
+        function setTheme(t) {
+            document.body.dataset.theme = t;
+            document.getElementById('sunIcon').style.display = t === 'dark' ? 'none' : 'block';
+            document.getElementById('moonIcon').style.display = t === 'dark' ? 'block' : 'none';
+            localStorage.setItem('theme-flow', t);
+        }
+        const saved = localStorage.getItem('theme-flow') || 'light';
+        setTheme(saved);
+        document.getElementById('themeToggle').addEventListener('click', () => setTheme(document.body.dataset.theme === 'dark' ? 'light' : 'dark'));
+        document.getElementById('printBtn').addEventListener('click', () => window.print());
+
+        const backToTop = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => backToTop.classList.toggle('show', window.scrollY > 400), { passive: true });
+        backToTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navLinks = document.getElementById('navLinks');
+        mobileMenuBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('open');
+            mobileMenuBtn.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+        });
+        document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => {
+            navLinks.classList.remove('open');
+            mobileMenuBtn.textContent = '☰';
+        }));
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', e => {
+                const id = a.getAttribute('href').slice(1);
+                const el = document.getElementById(id);
+                if (el) {
+                    e.preventDefault();
+                    window.scrollTo({ top: el.offsetTop - 60, behavior: 'smooth' });
+                }
+            });
+        });
+
+        function copyText(t) {
+            navigator.clipboard?.writeText(t).then(() => showToast('已复制 QQ 邮箱')).catch(() => showToast('复制失败'));
+        }
+        function showToast(m) {
+            const toast = document.getElementById('toast');
+            toast.textContent = m;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2000);
+        }
+
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.section').forEach(s => observer.observe(s));
+
+        const barObserver = new IntersectionObserver(entries => {
+            entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('animated'); });
+        });
+        document.querySelectorAll('.skill-bar-fill').forEach(b => barObserver.observe(b));
+    </script>
+</body>
+</html>
